@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Divide & Commit v2</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #0d1117;
+  color: #c9d1d9;
+  text-align: center;
+  padding: 20px;
+}
+h1 { color: #58a6ff; }
+.card {
+  background: #161b22;
+  padding: 20px;
+  margin: auto;
+  border-radius: 10px;
+  max-width: 420px;
+}
+button {
+  background: #238636;
+  color: white;
+  border: none;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.success { color: #3fb950; }
+.error { color: #f85149; }
+.badge {
+  display: inline-block;
+  background: #30363d;
+  padding: 6px 10px;
+  border-radius: 20px;
+  margin: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🧮 Divide & Commit</h1>
+<p>Fix bugs. Level up. Explain your thinking.</p>
+
+<div class="card">
+  <h2 id="level">Level 1</h2>
+  <h3 id="problem"></h3>
+
+  <input type="number" id="answer" placeholder="?" />
+  <br>
+  <button onclick="submitAnswer()">Commit Code</button>
+
+  <p id="feedback"></p>
+
+  <h4>🏅 Badges Earned</h4>
+  <div id="badges"></div>
+
+  <h4>🎥 Teach-Me Mode</h4>
+  <p>
+    Explain how you solved the division using this sentence starter:
+  </p>
+  <em>
+    “I divided ___ by ___ because…”
+  </em>
+  <p>
+    Record a 30–60 second explanation using:
+    <br>Canvas Studio / Flip / Camera
+  </p>
+</div>
+
+<script>
+let level = 1;
+let score = 0;
+let correctAnswer = 0;
+let badges = [];
+
+function generateProblem() {
+  let divisor, quotient, dividend;
+
+  if (level === 1) {
+    divisor = Math.floor(Math.random()*8)+2;
+    quotient = Math.floor(Math.random()*8)+2;
+  } 
+  else if (level === 2) {
+    divisor = Math.floor(Math.random()*8)+2;
+    quotient = Math.floor(Math.random()*20)+5;
+  } 
+  else {
+    divisor = Math.floor(Math.random()*8)+2;
+    quotient = Math.floor(Math.random()*10)+3;
+  }
+
+  dividend = divisor * quotient;
+  correctAnswer = quotient;
+
+  document.getElementById("problem").innerText =
+    `🔢 ${dividend} ÷ ${divisor} = ?`;
+}
+
+function submitAnswer() {
+  let input = Number(document.getElementById("answer").value);
+  let feedback = document.getElementById("feedback");
+
+  if (input === correctAnswer) {
+    score++;
+    feedback.innerHTML = "✅ Commit successful!";
+    feedback.className = "success";
+
+    if (score === 3 && level === 1) {
+      earnBadge("🟢 Division Starter");
+      level = 2;
+    } 
+    else if (score === 6 && level === 2) {
+      earnBadge("🔵 Bug Fixer");
+      level = 3;
+    } 
+    else if (score === 9 && level === 3) {
+      earnBadge("🟣 Math Engineer");
+      feedback.innerHTML = "🎉 Repository Complete!";
+    }
+
+    document.getElementById("level").innerText =
+      `Level ${level}`;
+    generateProblem();
+  } else {
+    feedback.innerHTML = "🐞 Bug found — try again!";
+    feedback.className = "error";
+  }
+}
+
+function earnBadge(name) {
+  if (!badges.includes(name)) {
+    badges.push(name);
+    let badge = document.createElement("div");
+    badge.className = "badge";
+    badge.innerText = name;
+    document.getElementById("badges").appendChild(badge);
+  }
+}
+
+generateProblem();
+</script>
+
+</body>
+</html>
